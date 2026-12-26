@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الحروف والأصوات — We Can 1</title>
+<style>
+body{font-family:'Segoe UI',Tahoma,sans-serif;background:linear-gradient(135deg,#fef9c3,#dbeafe);margin:0;padding:14px;color:#1f2937}
+.card{max-width:640px;margin:0 auto;background:#fff;border-radius:24px;padding:22px;box-shadow:0 8px 30px rgba(0,0,0,.1)}
+h1{font-size:21px;text-align:center;color:#b45309;margin:0 0 4px}
+.sub{text-align:center;color:#6b7280;font-size:13px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:10px;margin-top:10px}
+.lt{background:#fffbeb;border:3px solid #fde68a;border-radius:16px;padding:12px 0;font-size:34px;font-weight:800;color:#92400e;cursor:pointer;direction:ltr}
+.lt:active{background:#fde68a}
+button.go{width:100%;padding:14px;border:none;border-radius:14px;background:#f59e0b;color:#fff;font-size:19px;cursor:pointer;margin-top:14px}
+.spk{display:block;margin:8px auto;background:#3b82f6;color:#fff;border:none;border-radius:99px;padding:12px 26px;font-size:20px;cursor:pointer}
+.bigletter{direction:ltr;text-align:center;font-size:120px;font-weight:900;color:#6d28d9;line-height:1.1}
+.bigword{direction:ltr;text-align:center;font-size:64px;font-weight:900;color:#b45309;letter-spacing:6px}
+.bigpic{text-align:center;font-size:96px}
+.stage{text-align:center;font-size:19px;color:#374151;min-height:28px;line-height:1.6}
+.rec{background:#ef4444}
+.hide{display:none}
+audio{width:100%;margin-top:10px}
+.note{text-align:center;color:#6b7280;font-size:13px;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>🔤 Letters &amp; Sounds — We Can 1 🌟</h1>
+<div class="sub">الفصل الأول · المعلمة زينب الحنيني · الابتدائية الرابعة في الزلفي</div>
+
+<div id="home">
+<p class="stage">Touch any letter to hear its sound 🔊</p>
+<div class="grid" id="grid"></div>
+<button class="go" onclick="startGame()">🎮 Start the Word Game</button>
+<p class="note">في لعبة الكلمات: تسمع ٣ حروف، ثم تُشبك في كلمة ثلاثية من منهج We Can 1، وبعدها تسجّل صوتك وأنت تنطقها 🎤</p>
+</div>
+
+<div id="game" class="hide">
+<div class="stage" id="gstage"></div>
+<div class="bigpic" id="gpic"></div>
+<div class="bigletter" id="gletter"></div>
+<div class="bigword hide" id="gword"></div>
+<button class="spk" id="gspk" onclick="replayStage()">🔊 Listen again</button>
+<button class="go" id="gnext" onclick="nextStage()">Next ▶</button>
+<div id="recbox" class="hide">
+<button class="spk rec" id="recbtn" onclick="toggleRec()">🎤 Record yourself</button>
+<audio id="player" controls class="hide"></audio>
+<p class="note">اضغط 🎤 وقل الكلمة بصوت عالٍ، ثم اضغط إيقاف واسمع تسجيلك</p>
+</div>
+<button class="go hide" id="gagain" onclick="startGame()">🔁 New word</button>
+<button class="go" style="background:#6b7280" onclick="goHome()">🏠 Letters</button>
+</div>
+</div>
+<script>
+const PHON={a:"ah",b:"buh",c:"kuh",d:"duh",e:"eh",f:"fff",g:"guh",h:"huh",i:"ih",j:"juh",k:"kuh",l:"lll",m:"mmm",n:"nnn",o:"oh",p:"puh",q:"kwuh",r:"rrr",s:"sss",t:"tuh",u:"uh",v:"vvv",w:"wuh",x:"ks",y:"yuh",z:"zzz"};
+const EXAMPLE={a:"apple",b:"bee",c:"cat",d:"dog",e:"egg",f:"fish",g:"goat",h:"hen",i:"in",j:"jam",k:"kite",l:"lion",m:"moon",n:"nose",o:"orange",p:"pig",q:"queen",r:"red",s:"sun",t:"ten",u:"umbrella",v:"van",w:"web",x:"box",y:"yellow",z:"zoo"};
+function say(t,rate){try{speechSynthesis.cancel();const vs=speechSynthesis.getVoices();const v=vs.find(x=>/google uk english female/i.test(x.name))||vs.find(x=>/^en[-_]US/i.test(x.lang)&&/female|zira|samantha|aria|jenny|google/i.test(x.name))||vs.find(x=>/^en/i.test(x.lang));const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(v)u.voice=v;u.rate=rate||0.78;u.pitch=1.05;speechSynthesis.speak(u)}catch(e){}}
+if('speechSynthesis' in window)speechSynthesis.getVoices();
+const grid=document.getElementById('grid');
+"abcdefghijklmnopqrstuvwxyz".split('').forEach(L=>{const b=document.createElement('button');b.className='lt';b.textContent=L;b.onclick=()=>say(L+". "+PHON[L]+". "+EXAMPLE[L]+".",0.72);grid.appendChild(b)});
+const WORDS=[["cat","🐱"],["dog","🐶"],["pig","🐷"],["hen","🐔"],["ant","🐜"],["egg","🥚"],["sun","☀️"],["bus","🚌"],["bed","🛏️"],["pen","🖊️"],["cup","🥤"],["box","📦"],["fox","🦊"],["red","🔴"],["jam","🍓"],["map","🗺️"],["cap","🧢"],["bat","🦇"],["hat","🎩"],["rat","🐀"],["web","🕸️"],["net","🥅"],["ten","🔟"],["bee","🐝"],["eye","👁️"],["cow","🐄"],["key","🔑"],["sea","🌊"],["pie","🥧"],["toy","🧸"],["boy","👦"],["day","🌞"],["zoo","🦁"]];
+let cur=null,stage=0,order=[];
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function goHome(){document.getElementById('game').classList.add('hide');document.getElementById('home').classList.remove('hide');speechSynthesis.cancel()}
+function startGame(){document.getElementById('home').classList.add('hide');document.getElementById('game').classList.remove('hide');cur=WORDS[Math.floor(Math.random()*WORDS.length)];order=shuffle(cur[0].split(''));stage=0;document.getElementById('gagain').classList.add('hide');document.getElementById('recbox').classList.add('hide');document.getElementById('gnext').classList.remove('hide');document.getElementById('gspk').classList.remove('hide');showStage()}
+function showStage(){
+ const gl=document.getElementById('gletter'),gw=document.getElementById('gword'),gp=document.getElementById('gpic'),gs=document.getElementById('gstage');
+ gw.classList.add('hide');gp.textContent='';
+ if(stage<3){const L=order[stage];gl.textContent=L;gs.textContent='Letter '+(stage+1)+' of 3 — listen to the sound!';setTimeout(()=>say(PHON[L]+". "+L+".",0.7),300)}
+ else if(stage===3){gl.textContent='';gw.textContent=cur[0];gw.classList.remove('hide');gp.textContent=cur[1];gs.textContent='Now we blend the sounds… the word is:';setTimeout(()=>{say(cur[0].split('').map(c=>PHON[c]).join(' ')+". "+cur[0]+"!",0.68)},300)}
+ else{gl.textContent='';gw.textContent=cur[0];gw.classList.remove('hide');gp.textContent=cur[1];gs.textContent='Your turn! Say the word out loud and record it 🎤';document.getElementById('recbox').classList.remove('hide');document.getElementById('gnext').classList.add('hide');document.getElementById('gspk').classList.add('hide');document.getElementById('gagain').classList.remove('hide')}
+}
+function replayStage(){if(stage<3){const L=order[stage];say(PHON[L]+". "+L+".",0.7)}else if(stage===3){say(cur[0].split('').map(c=>PHON[c]).join(' ')+". "+cur[0]+"!",0.68)}}
+function nextStage(){stage++;showStage()}
+let recorder=null,chunks=[],stream=null,recording=false;
+async function toggleRec(){
+ const btn=document.getElementById('recbtn');
+ if(!recording){
+   try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){alert('Please allow the microphone 🎤');return}
+   chunks=[];recorder=new MediaRecorder(stream);recorder.ondataavailable=e=>chunks.push(e.data);
+   recorder.onstop=()=>{const url=URL.createObjectURL(new Blob(chunks,{type:recorder.mimeType||'audio/webm'}));const p=document.getElementById('player');p.src=url;p.classList.remove('hide');stream.getTracks().forEach(t=>t.stop())};
+   recorder.start();recording=true;btn.textContent='⏹ Stop';
+ }else{recording=false;btn.textContent='🎤 Record yourself';if(recorder&&recorder.state!=='inactive')recorder.stop()}
+}
+</script>
+</body>
+</html>
